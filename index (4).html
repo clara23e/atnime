@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AT NINE Coffee and Space (by ruang temu) | Purwokerto Timur</title>
+<meta name="description" content="Kafe dua lantai di Jl. Gelora Indah I, Purwokerto Timur. Ruang untuk WFC, nugas, makan, dan nongkrong sampai tengah malam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFF2EC;--card:#F9FAF7;--ink:#1D241E;--rust:#B8542A;--sage:#4A5D4E;--muted:#525C53;--line:rgba(29,36,30,.12);--serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.75 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2.15rem,4.4vw,3.35rem);line-height:1.14;max-width:19ch;letter-spacing:-.015em}
+h2{font-size:clamp(1.75rem,3.2vw,2.45rem);line-height:1.2;max-width:22ch}
+h3{font-size:1.25rem;line-height:1.3}
+p{color:var(--muted);max-width:62ch}
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+
+#bar{position:fixed;inset:0 0 auto;height:3px;background:var(--rust);transform-origin:left;transform:scaleX(0);z-index:30}
+header{position:sticky;top:0;z-index:20;background:rgba(239,242,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.brand{text-decoration:none;font:700 1.3rem/1 var(--serif)}
+.brand small{display:block;margin-top:5px;font:500 .72rem var(--sans);color:var(--muted)}
+.links{display:flex;gap:1.75rem}
+.links a{text-decoration:none;font-weight:500;font-size:.93rem}
+.links a:hover{color:var(--rust)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.35rem;border:1px solid var(--ink);border-radius:999px;font-weight:600;font-size:.93rem;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--card)}
+.btn.solid{background:var(--rust);border-color:var(--rust);color:#fff}
+.btn.solid:hover{background:#984220}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+
+.hero{padding-top:clamp(2.5rem,6vw,4.5rem)}
+.head{display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:end}
+.head p{margin-bottom:1.4rem}
+.frame{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.ph{position:relative;overflow:hidden;border-radius:8px;background:#dde3da;aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.fail img{display:none}
+.ph.fail::after{content:attr(data-fallback);position:absolute;inset:0;display:grid;place-items:center;padding:1rem;text-align:center;font:italic 600 1.2rem var(--serif);color:var(--sage)}
+figcaption{padding:.7rem .3rem .15rem;font-size:.86rem;color:var(--muted)}
+.hero figure{margin-top:2.5rem}
+.hero .ph{aspect-ratio:21/9}
+
+.day{background:var(--ink);color:var(--card);border-radius:14px;padding:clamp(1.25rem,3vw,2rem);margin-top:1rem}
+.status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;font-weight:600}
+.status span:first-child::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#d9794f;margin-right:.6rem}
+.status .open::before{background:#9fc79a}
+.status span+span{font-weight:400;color:#cbd4c9}
+.track{position:relative;height:6px;margin:1.6rem 0 .6rem;border-radius:9px;background:rgba(249,250,247,.16)}
+.fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;background:var(--rust)}
+.ticks{display:flex;justify-content:space-between;font:600 .95rem var(--serif);color:#cbd4c9}
+
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.rooms h2{margin-bottom:1.25rem}
+.rooms p+p{margin-top:1rem}
+.rooms .ph{aspect-ratio:4/5}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:3rem}
+.facts li{background:var(--card);padding:1.4rem}
+.facts p{font-size:.92rem;line-height:1.65;margin-top:.4rem}
+
+.rhythm{background:var(--card);border-block:1px solid var(--line)}
+
+.promo{background:var(--ink);color:var(--card)}
+.promo p{color:#cbd4c9}
+.promo h2+p{margin-top:1.25rem}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;margin:2.75rem 0}
+.why article{border-top:3px solid var(--rust);padding-top:1.25rem}
+.why h3{margin-bottom:.5rem}
+.promo .btn:not(.solid){border-color:var(--card)}
+.promo .btn:not(.solid):hover{background:var(--card);color:var(--ink)}
+
+.menu-grid{display:grid;grid-template-columns:15rem 1fr;gap:2.5rem;margin-top:2.5rem}
+.tabs{display:flex;flex-direction:column;gap:.5rem;align-self:start}
+.tabs button{font:600 .95rem var(--sans);text-align:left;padding:.8rem 1.1rem;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.panel{display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.75rem 1.75rem;align-content:start;animation:in .4s ease}
+.panel[hidden]{display:none}
+.panel article{padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.panel p{font-size:.92rem;line-height:1.65;margin-top:.35rem}
+.note{font-size:.86rem;margin-top:1rem}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+.visit{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.visit h2{margin-bottom:1rem}
+dl{margin:1.75rem 0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700}
+dd{color:var(--muted)}
+dd a{font-weight:600;text-underline-offset:3px}
+footer{background:var(--ink);color:var(--card);padding:2.5rem 0 6rem;font-size:.9rem}
+footer strong{font:700 1.4rem var(--serif)}
+
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#1f8f4e;box-shadow:0 6px 18px rgba(29,36,30,.28);transition:transform .2s}
+.wa:hover{transform:scale(1.07)}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.show{opacity:1;transform:none}
+
+.marquee{overflow:hidden;background:var(--rust);color:#fff;padding:.85rem 0;font:italic 600 1.35rem var(--serif);white-space:nowrap}
+.marquee div{display:flex;width:max-content}
+.marquee span::after{content:"✦";margin:0 1.75rem;display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+.marquee div{animation:run 28s linear infinite}
+.marquee:hover div{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.js h1 .w{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.head>div,.hero figure,.day{animation:rise .9s .45s ease backwards}
+.hero figure{animation-delay:.65s}
+.day{animation-delay:.85s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.hero .ph img{animation:zoom 14s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.09)}}
+.rooms .ph img{transition:transform .8s ease}
+.rooms .frame:hover img{transform:scale(1.07)}
+.reveal.show li,.promo .reveal.show article{animation:rise .7s ease backwards;animation-delay:calc(var(--i,0)*.12s)}
+.why article{transition:transform .3s}
+.why article:hover{transform:translateY(-6px)}
+.facts li{transition:background .3s}
+.facts li:hover{background:#e6ece3}
+.fill{transition:width 1.6s 1.2s ease}
+.status span:first-child::before{animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1f8f4e;animation:ping 2.2s ease-out infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+}
+@media(max-width:860px){
+.links,.nav .btn{display:none}
+.head,.rooms,.visit,.menu-grid{grid-template-columns:minmax(0,1fr)}
+.hero .ph{aspect-ratio:4/3}
+.rooms .ph{aspect-ratio:4/3}
+.facts{grid-template-columns:1fr 1fr}
+.tabs{flex-direction:row;flex-wrap:wrap}
+.tabs button{flex:1 1 40%;text-align:center}
+.panel{grid-template-columns:1fr;padding:.25rem 1.25rem}
+}
+@media(max-width:480px){.facts{grid-template-columns:1fr}dl div{grid-template-columns:1fr;gap:.2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#atas">AT NINE<small>Coffee and Space by ruang temu</small></a>
+    <nav class="links" aria-label="Navigasi utama"><a href="#ruang">Ruang</a><a href="#kenapa">Kenapa AT NINE</a><a href="#menu">Menu</a><a href="#lokasi">Lokasi</a></nav>
+    <a class="btn solid" href="https://wa.me/6282225128247" target="_blank" rel="noopener">Reservasi</a>
+  </div>
+</header>
+
+<main id="atas">
+<section class="hero">
+  <div class="wrap">
+    <div class="head">
+      <h1>Datang untuk kopi pagi, betah sampai tengah malam.</h1>
+      <div>
+        <p>AT NINE Coffee and Space adalah rumah dua lantai untuk hari yang panjang di Purwokerto Timur. Buka laptop, selesaikan tugas, makan bersama, lalu biarkan obrolan berjalan tanpa terburu-buru.</p>
+        <div class="row"><a class="btn solid" href="https://wa.me/6282225128247" target="_blank" rel="noopener">Reservasi via WhatsApp</a><a class="btn" href="#menu">Lihat menu</a></div>
+      </div>
+    </div>
+    <figure class="frame">
+      <div class="ph" data-fallback="Sudut sofa AT NINE"><img src="[FOTO_SOFA_ATNINE]" alt="Area sofa di AT NINE Coffee and Space" onerror="this.parentNode.classList.add('fail')"></div>
+      <figcaption>Sudut sofa untuk duduk lebih lama.</figcaption>
+    </figure>
+    <div class="day">
+      <div class="status" aria-live="polite"><span id="st">Jam buka AT NINE</span><span id="stx">Senin–Sabtu 08.00–00.00, Minggu 10.00–00.00 WIB</span></div>
+      <div class="track" role="img" aria-label="Posisi waktu sekarang dalam jam operasional"><div class="fill" id="fill"></div></div>
+      <div class="ticks" aria-hidden="true"><span>08.00</span><span>12.00</span><span>16.00</span><span>20.00</span><span>00.00</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>Ngopi pagi</span><span>Makan siang</span><span>Sore santai</span><span>Obrolan malam</span><span>Indoor dan outdoor</span><span>Buka sampai 00.00</span><span>Ngopi pagi</span><span>Makan siang</span><span>Sore santai</span><span>Obrolan malam</span><span>Indoor dan outdoor</span><span>Buka sampai 00.00</span><span>Ngopi pagi</span><span>Makan siang</span><span>Sore santai</span><span>Obrolan malam</span><span>Indoor dan outdoor</span><span>Buka sampai 00.00</span><span>Ngopi pagi</span><span>Makan siang</span><span>Sore santai</span><span>Obrolan malam</span><span>Indoor dan outdoor</span><span>Buka sampai 00.00</span></div></div>
+
+<section id="ruang">
+  <div class="wrap">
+    <div class="rooms reveal">
+      <div>
+        <h2>Dua lantai, banyak cara untuk merasa pas.</h2>
+        <p>Ada hari ketika kamu ingin duduk tenang di dalam, menata daftar pekerjaan sambil ditemani secangkir latte. Ada juga sore ketika udara luar terasa lebih mengundang. Area indoor dan outdoor memberimu pilihan itu tanpa perlu pindah tempat.</p>
+        <p>Kami membayangkan AT NINE sebagai ruang temu dalam arti sebenarnya. Mahasiswa yang mengejar tenggat, rekan kerja yang berdiskusi, dan teman lama yang baru sempat bertukar kabar bisa berbagi atap yang sama.</p>
+      </div>
+      <figure class="frame">
+        <div class="ph" data-fallback="Ruang AT NINE"><img src="[FOTO_SPACE_ATNINE]" alt="Suasana ruang duduk AT NINE" loading="lazy" onerror="this.parentNode.classList.add('fail')"></div>
+        <figcaption>Ruang untuk bekerja, makan, dan berkumpul.</figcaption>
+      </figure>
+    </div>
+    <ul class="facts reveal">
+      <li><h3>Indoor dan outdoor</h3><p>Pilih suasana di dalam ruangan atau duduk di area luar. Keduanya nyaman untuk singgah sebentar maupun berlama-lama.</p></li>
+      <li><h3>WFC dan nugas</h3><p>Tempat yang bersahabat untuk membuka laptop dan menuntaskan pekerjaan. Jeda makan tinggal dipesan dari meja yang sama harimu dimulai.</p></li>
+      <li><h3>Musala yang luas</h3><p>Waktu ibadah tetap terjaga di tengah agenda. Kamu tidak perlu terburu-buru mencari tempat lain.</p></li>
+      <li><h3>Restroom dan parkir</h3><p>Restroom serta akses parkir tersedia untuk pengunjung. Hal-hal dasar ini membuat kunjungan terasa lebih ringan.</p></li>
+      <li><h3>Bayar tanpa repot</h3><p>Kami menerima kartu kredit, kartu debit, dan pembayaran NFC. Praktis saat dompet tunai sedang tipis.</p></li>
+      <li><h3>Reservasi</h3><p>Datang berombongan atau punya agenda khusus? Hubungi kami lebih dulu lewat WhatsApp untuk menanyakan ketersediaan tempat.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="kenapa" class="promo">
+  <div class="wrap reveal">
+    <h2>Satu alamat untuk ngopi, makan, dan betah berlama-lama.</h2>
+    <p>Di Gelora Indah, AT NINE membuka dua lantai untuk kamu dan orang-orang terdekatmu. Kopinya siap menemani, makanannya siap mengenyangkan, dan harganya tetap bersahabat di kantong.</p>
+    <div class="why">
+      <article><h3>Buka sampai tengah malam</h3><p>Rencana mendadak tetap punya tujuan. Kami buka setiap hari hingga pukul 00.00 WIB.</p></article>
+      <article><h3>Dua lantai, indoor dan outdoor</h3><p>Pilih sudut yang paling pas dengan suasana hatimu, teduh di dalam atau santai di luar.</p></article>
+      <article><h3>Kopi sampai hidangan utama</h3><p>Dari tiramisu latte, ragam teh, dan dessert sampai menu makan yang mengisi tenaga, semuanya di satu meja.</p></article>
+    </div>
+    <div class="row">
+      <a class="btn solid" href="https://wa.me/6282225128247" target="_blank" rel="noopener">Amankan tempatmu</a>
+      <a class="btn" href="#menu">Intip menunya</a>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="rooms reveal">
+      <figure class="frame"><div class="ph" data-fallback="Bar kopi AT NINE" style="aspect-ratio:4/3"><img src="[FOTO_BAR_ATNINE]" alt="Area bar kopi AT NINE" loading="lazy" onerror="this.parentNode.classList.add('fail')"></div><figcaption>Dari bar ke mejamu.</figcaption></figure>
+      <div><h2>Teman minum dan makan, sesuai harimu.</h2><p>Mulai dari kopi yang tegas sampai dessert yang lembut, pilih yang cocok dengan agenda dan rasa laparmu. Pilihannya ramah di kantong, sehingga mampir lagi besok terasa wajar.</p></div>
+    </div>
+    <div class="menu-grid reveal">
+      <div class="tabs" role="tablist" aria-label="Kategori menu">
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Coffee &amp; Espresso</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Tea &amp; Signature</button>
+        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Mains &amp; Rice/Noodle</button>
+        <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Dessert &amp; Snacks</button>
+      </div>
+      <div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <article><h3>Espresso</h3><p>Sajian kopi pekat dalam cangkir kecil. Pas saat kamu butuh fokus dengan cepat.</p></article>
+          <article><h3>Americano</h3><p>Espresso yang dipanjangkan dengan air. Ringan diseruput sambil bekerja.</p></article>
+          <article><h3>Caffè Latte</h3><p>Espresso berpadu susu dengan tekstur lembut. Rasanya bulat dan mudah disukai.</p></article>
+          <article><h3>Tiramisu Latte</h3><p>Latte bernuansa dessert dengan sentuhan manis ala tiramisu. Teman baik untuk sore yang santai.</p></article>
+        </div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+          <article><h3>Teh Melati</h3><p>Teh wangi yang bersih di lidah. Enak dinikmati hangat maupun dingin.</p></article>
+          <article><h3>Lemon Tea</h3><p>Teh dengan kesegaran lemon. Cocok menemani siang yang terik.</p></article>
+          <article><h3>Lychee Tea</h3><p>Teh manis segar beraroma leci. Pilihan ringan bagi yang sedang tidak ingin kopi.</p></article>
+          <article><h3>Milk Tea</h3><p>Teh dan susu dalam rasa yang creamy. Lembut untuk menemani obrolan.</p></article>
+        </div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+          <article><h3>Nasi Goreng</h3><p>Nasi berbumbu gurih yang disajikan hangat. Andalan untuk makan siang maupun malam.</p></article>
+          <article><h3>Rice Bowl Ayam</h3><p>Nasi dan ayam berbumbu dalam satu mangkuk. Praktis disantap di sela tugas.</p></article>
+          <article><h3>Mie Goreng</h3><p>Mie tumis gurih manis dengan pelengkap. Mengenyangkan tanpa ribet.</p></article>
+          <article><h3>Spaghetti</h3><p>Pasta dengan saus gurih untuk suasana makan yang santai. Nikmati selagi hangat.</p></article>
+        </div>
+        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+          <article><h3>Kentang Goreng</h3><p>Renyah di luar dan lembut di dalam. Paling seru dibagi di tengah meja.</p></article>
+          <article><h3>Mix Platter</h3><p>Aneka camilan gurih dalam satu piring. Cocok untuk datang beramai-ramai.</p></article>
+          <article><h3>Roti Bakar</h3><p>Roti hangat bertekstur garing dengan isian manis. Teman klasik untuk kopi.</p></article>
+          <article><h3>Dessert Manis</h3><p>Penutup lembut untuk mengakhiri makan. Tanyakan pilihan yang tersedia hari ini.</p></article>
+        </div>
+        <p class="note">Ketersediaan menu dapat berubah. Tanyakan pilihan hari ini kepada barista atau lewat WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lokasi" class="rhythm">
+  <div class="wrap visit reveal">
+    <div>
+      <h2>Temui kami di Gelora Indah.</h2>
+      <p>Simpan lokasinya untuk agenda berikutnya. Kalau datang bersama rombongan, kabari kami lebih dulu agar rencana berkumpulmu lebih tenang.</p>
+      <div class="row" style="margin-top:1.5rem">
+        <a class="btn solid" href="https://wa.me/6282225128247" target="_blank" rel="noopener">WhatsApp 0822-2512-8247</a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=AT+NINE+Coffee+and+Space+Jl.+Gelora+Indah+I+Purwokerto" target="_blank" rel="noopener">Buka Google Maps</a>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Alamat</dt><dd>Jl. Gelora Indah I, Mangunjaya, Purwokerto Lor, Kec. Purwokerto Timur, Kabupaten Banyumas, Jawa Tengah 53113</dd></div>
+      <div><dt>Jam buka</dt><dd>Senin–Sabtu 08.00–00.00 WIB<br>Minggu 10.00–00.00 WIB</dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://instagram.com/atninecoffee" target="_blank" rel="noopener">@atninecoffee</a><br><a href="https://instagram.com/ruangtemu.coffeespace" target="_blank" rel="noopener">@ruangtemu.coffeespace</a></dd></div>
+      <div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@atnine.coffee" target="_blank" rel="noopener">@atnine.coffee</a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><strong>AT NINE Coffee and Space</strong><br>by ruang temu, Purwokerto Timur<br>© <span id="yr">2026</span></div></footer>
+
+<a class="wa" href="https://wa.me/6282225128247" target="_blank" rel="noopener" aria-label="Chat WhatsApp AT NINE">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2a8.6 8.6 0 1 1 3.1 3z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path fill="#fff" d="M8.3 7.6c-.6.5-.9 1.3-.7 2.2.6 3.2 3.4 6 6.6 6.6.9.2 1.7-.1 2.2-.7l.2-1.3-2.5-1.2-1 1.2c-1.6-.7-2.9-2-3.6-3.6l1.2-1-1.2-2.5z"/></svg>
+</a>
+
+<script>
+document.documentElement.classList.add('js');
+
+// Judul muncul per kata, kartu bergiliran
+const h1=document.querySelector('h1');
+h1.innerHTML=h1.textContent.trim().split(' ').map((w,i)=>`<span class="w" style="animation-delay:${i*.09}s">${w}</span>`).join(' ');
+document.querySelectorAll('.facts,.why').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+
+// Progres scroll
+const bar=document.getElementById('bar');
+function progress(){const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`}
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
+
+// Kemunculan halus
+const items=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+  items.forEach(el=>io.observe(el));
+}else items.forEach(el=>el.classList.add('show'));
+
+// Status buka/tutup berdasarkan WIB (UTC+7), apa pun zona waktu perangkat
+function status(){
+  const w=new Date(Date.now()+7*36e5);
+  const day=w.getUTCDay(), now=w.getUTCHours()+w.getUTCMinutes()/60;
+  const open=day===0?10:8, isOpen=now>=open;
+  const st=document.getElementById('st');
+  st.textContent=isOpen?'Sedang buka':'Sedang tutup';
+  st.classList.toggle('open',isOpen);
+  document.getElementById('stx').textContent=isOpen?'Tutup pukul 00.00 WIB':`Buka hari ini pukul ${open===8?'08':'10'}.00 WIB`;
+  document.getElementById('fill').style.width=(isOpen?(now-8)/16*100:0)+'%';
+  document.getElementById('yr').textContent=w.getUTCFullYear();
+}
+status();setInterval(status,30000);
+
+// Tab menu (klik dan tombol panah)
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(tab){
+  tabs.forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on});
+  progress();
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>pick(t));
+  t.addEventListener('keydown',e=>{
+    const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+    if(!d)return;
+    e.preventDefault();
+    const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus();
+  });
+});
+</script>
+</body>
+</html>
